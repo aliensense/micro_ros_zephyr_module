@@ -103,6 +103,9 @@ $(COMPONENT_PATH)/micro_ros_src/src:
 	touch src/ros2_tracing/test_tracetools/COLCON_IGNORE; \
 	touch src/ros2_tracing/lttngpy/COLCON_IGNORE; \
     touch src/rosidl/rosidl_typesupport_introspection_cpp/COLCON_IGNORE; \
+    touch src/rosidl/rosidl_typesupport_introspection_c/COLCON_IGNORE; \
+    touch src/rosidl/rosidl_typesupport_introspection_tests/COLCON_IGNORE; \
+    touch src/micro_ros_utilities/COLCON_IGNORE; \
     touch src/rclc/rclc_examples/COLCON_IGNORE; \
     touch src/common_interfaces/actionlib_msgs/COLCON_IGNORE; \
 	touch src/common_interfaces/std_srvs/COLCON_IGNORE; \
