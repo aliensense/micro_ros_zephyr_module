@@ -1,10 +1,13 @@
 UROS_DIR = $(COMPONENT_PATH)/micro_ros_src
 DEBUG ?= 0
 
+# MinSizeRel keeps the client library at -Os like the rest of the
+# image; Release's -O3 would override the Zephyr-provided flags and
+# cost tens of KB of flash.
 ifeq ($(DEBUG), 1)
 	BUILD_TYPE = Debug
 else
-	BUILD_TYPE = Release
+	BUILD_TYPE = MinSizeRel
 endif
 
 CFLAGS_INTERNAL := $(X_CFLAGS)
