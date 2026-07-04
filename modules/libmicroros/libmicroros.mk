@@ -85,7 +85,7 @@ $(COMPONENT_PATH)/micro_ros_src/src:
 	git clone -b jazzy https://github.com/micro-ROS/rcutils src/rcutils && git -C src/rcutils checkout -q 4584427a1f1283bbafbccadd5b63ffa320af623a; \
 	git clone -b jazzy https://github.com/micro-ROS/micro_ros_msgs src/micro_ros_msgs && git -C src/micro_ros_msgs checkout -q e65ab21bd0733ebff2af6317d573cc584efa5893; \
 	git clone -b jazzy https://github.com/micro-ROS/rmw-microxrcedds src/rmw-microxrcedds && git -C src/rmw-microxrcedds checkout -q a698d4e9fc7f6780c44cc900a279d3f2d0c90856; \
-	git clone -b jazzy https://github.com/micro-ROS/rosidl_typesupport src/rosidl_typesupport && git -C src/rosidl_typesupport checkout -q 7505a5f4ec8794ec1bb716bb54e0db89398dcd93; \
+	git clone -b jazzy-redbrain https://github.com/aliensense/rosidl_typesupport src/rosidl_typesupport && git -C src/rosidl_typesupport checkout -q 388856c2947281e080ce9afcaa1afafab8076766; \
 	git clone -b jazzy https://github.com/micro-ROS/rosidl_typesupport_microxrcedds src/rosidl_typesupport_microxrcedds && git -C src/rosidl_typesupport_microxrcedds checkout -q 9672e11175e616bc3fb7449288d0868ab36419bf; \
 	git clone -b jazzy https://github.com/ros2/rosidl src/rosidl && git -C src/rosidl checkout -q 59c1cefa98edfb764fbeb09704d7f5e48a7af0c1; \
 	git clone -b jazzy https://github.com/ros2/rosidl_dynamic_typesupport src/rosidl_dynamic_typesupport && git -C src/rosidl_dynamic_typesupport checkout -q cb8c54d12c678daa70410bb0626ed8626f561e45; \
