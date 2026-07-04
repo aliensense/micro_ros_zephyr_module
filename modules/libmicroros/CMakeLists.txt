@@ -52,6 +52,31 @@ externalproject_add(libmicroros_project
     BUILD_BYPRODUCTS ${MICROROS_DIR}/libmicroros.a
     )
 
+# Extra ROS 2 message packages (vendor msg definitions) injected into
+# the colcon workspace so rosidl builds them into libmicroros.a. Point
+# MICROROS_EXTRA_PACKAGES_DIR at a directory whose first-level
+# subdirectories are ROS 2 packages. The configure-time run makes the
+# packages visible to the package enumeration below; the build step
+# re-syncs them and invalidates stale artefacts on every build.
+if(MICROROS_EXTRA_PACKAGES_DIR)
+    execute_process(
+        COMMAND ${CMAKE_COMMAND}
+            -DLIBMICROROS_DIR=${MICROROS_DIR}
+            -DEXTRA_PACKAGES_DIR=${MICROROS_EXTRA_PACKAGES_DIR}
+            -P ${MICROROS_DIR}/cmake/inject_extra_packages.cmake
+        COMMAND_ERROR_IS_FATAL ANY
+        )
+
+    externalproject_add_step(libmicroros_project inject_extra_packages
+        COMMAND ${CMAKE_COMMAND}
+            -DLIBMICROROS_DIR=${MICROROS_DIR}
+            -DEXTRA_PACKAGES_DIR=${MICROROS_EXTRA_PACKAGES_DIR}
+            -P ${MICROROS_DIR}/cmake/inject_extra_packages.cmake
+        DEPENDERS build
+        ALWAYS 1
+        )
+endif()
+
 zephyr_link_libraries(${MICROROS_DIR}/libmicroros.a)
 
 zephyr_interface_library_named(microros)
