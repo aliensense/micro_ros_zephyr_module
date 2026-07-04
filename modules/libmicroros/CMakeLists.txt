@@ -74,6 +74,11 @@ foreach(pkg ${INCLUDE_ROS2_PACKAGES})
 endforeach()
 
 # micro-ROS transport library
+#
+# With MICROROS_TRANSPORT_CUSTOM no built-in transport is compiled; the
+# application registers its own via rmw_uros_set_custom_transport().
+
+if(NOT CONFIG_MICROROS_TRANSPORT_CUSTOM)
 
 if(CONFIG_MICROROS_TRANSPORT_SERIAL)
     set(MICROROS_TRANSPORT_DIR ${MICROROS_DIR}/microros_transports/serial)
@@ -95,6 +100,8 @@ zephyr_library_sources(
 
 add_dependencies(microros microros_transports)
 add_dependencies(microros_transports libmicroros_project)
+
+endif()
 
 # Cleaning
 
