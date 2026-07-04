@@ -94,8 +94,14 @@ execute_process(
     OUTPUT_STRIP_TRAILING_WHITESPACE
     )
 
+# The interface library covers the 'app' target (APP_LINK_WITH_MICROROS);
+# the global include directories cover every other Zephyr library that
+# compiles against rcl/rclc.
+zephyr_include_directories(${MICROROS_DIR}/include)
+
 foreach(pkg ${INCLUDE_ROS2_PACKAGES})
     target_include_directories(microros INTERFACE ${MICROROS_DIR}/include/${pkg})
+    zephyr_include_directories(${MICROROS_DIR}/include/${pkg})
 endforeach()
 
 # micro-ROS transport library
